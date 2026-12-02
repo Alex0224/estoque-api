@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movimentações | Controle de Estoque</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="brand">Controle de Estoque</p>
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li><a class="nav-link" href="categorias.html">Categorias</a></li>
+            <li><a class="nav-link" href="movimentacoes.html" aria-current="page">Movimentações</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="page-header">
+          <h1>Movimentações</h1>
+          <button class="button" id="new-movement-button" type="button">Registrar movimentação</button>
+        </header>
+        <section aria-label="Histórico de movimentações">
+          <p class="notice" id="movements-message" role="status" aria-live="polite" hidden></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Data</th></tr></thead>
+              <tbody id="movements-table-body"><tr><td class="muted" colspan="4" role="status">Carregando movimentações…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="form-dialog" id="movement-dialog" aria-labelledby="movement-dialog-title">
+      <form id="movement-form">
+        <h2 id="movement-dialog-title">Registrar movimentação</h2>
+        <label for="movement-product">Produto</label>
+        <select class="field" id="movement-product" name="produto_id" required></select>
+        <label for="movement-type">Tipo</label>
+        <select class="field" id="movement-type" name="tipo" required>
+          <option value="ENTRADA">ENTRADA</option>
+          <option value="SAIDA">SAÍDA</option>
+        </select>
+        <label for="movement-quantity">Quantidade</label>
+        <input class="field" id="movement-quantity" name="quantidade" type="number" min="1" step="1" required>
+        <p class="notice" id="movement-form-message" role="alert" aria-live="assertive" hidden></p>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-movement-button" type="button">Cancelar</button>
+          <button class="button" type="submit">Registrar</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/movimentacoes.js" defer></script>
+  </body>
+</html>

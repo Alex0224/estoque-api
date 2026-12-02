@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Categorias | Controle de Estoque</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="brand">Controle de Estoque</p>
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li><a class="nav-link" href="categorias.html" aria-current="page">Categorias</a></li>
+            <li><a class="nav-link" href="movimentacoes.html">Movimentações</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="page-header">
+          <h1>Categorias</h1>
+          <button class="button" id="new-category-button" type="button">Nova categoria</button>
+        </header>
+        <section aria-label="Lista de categorias">
+          <p class="notice" id="categories-message" role="status" aria-live="polite" hidden></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nome</th><th>Ações</th></tr></thead>
+              <tbody id="categories-table-body"><tr><td class="muted" colspan="2" role="status">Carregando categorias…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="form-dialog" id="category-dialog" aria-labelledby="category-dialog-title">
+      <form id="category-form">
+        <h2 id="category-dialog-title">Nova categoria</h2>
+        <label for="category-name">Nome</label>
+        <input class="field" id="category-name" name="nome" type="text" required>
+        <p class="notice" id="category-form-message" role="alert" aria-live="assertive" hidden></p>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-category-button" type="button">Cancelar</button>
+          <button class="button" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/categorias.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produtos | Controle de Estoque</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="brand">Controle de Estoque</p>
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="produtos.html" aria-current="page">Produtos</a></li>
+            <li><a class="nav-link" href="categorias.html">Categorias</a></li>
+            <li><a class="nav-link" href="movimentacoes.html">Movimentações</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="page-header">
+          <h1>Produtos</h1>
+          <button class="button" id="new-product-button" type="button">Novo produto</button>
+        </header>
+        <section aria-label="Lista de produtos">
+          <div class="toolbar">
+            <input class="field search-field" id="product-search" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+          </div>
+          <p class="notice" id="products-message" role="status" aria-live="polite" hidden></p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Nome</th><th>SKU</th><th>Preço</th><th>Categoria</th><th>Ações</th></tr></thead>
+              <tbody id="products-table-body">
+                <tr><td class="muted" colspan="5" role="status">Carregando produtos…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="form-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+      <form id="product-form">
+        <h2 id="product-dialog-title">Novo produto</h2>
+        <input id="product-id" type="hidden">
+        <label for="product-name">Nome</label>
+        <input class="field" id="product-name" name="nome" type="text" required>
+        <label for="product-sku">SKU</label>
+        <input class="field" id="product-sku" name="sku" type="text" required>
+        <label for="product-price">Preço</label>
+        <input class="field" id="product-price" name="preco" type="number" min="0.01" step="0.01" required>
+        <label for="product-category">Categoria</label>
+        <select class="field" id="product-category" name="categoria_id" required></select>
+        <p class="notice" id="product-message" role="alert" aria-live="assertive" hidden></p>
+        <div class="form-actions">
+          <button class="button button-secondary" id="cancel-product-button" type="button">Cancelar</button>
+          <button class="button" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/utils.js" defer></script>
+    <script src="../js/produtos.js" defer></script>
+  </body>
+</html>

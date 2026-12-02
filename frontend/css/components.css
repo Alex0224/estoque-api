@@ -1,0 +1,171 @@
+.button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  color: #fff;
+  background: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover { 
+  background: #1f559d; 
+}
+
+.field {
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #cbd3dd;
+  border-radius: 4px;
+  color: #202938;
+  background: #fff;
+  font: inherit;
+}
+
+.field::placeholder { 
+  color: #737f8e; 
+}
+
+.table-wrap { 
+  overflow-x: auto; 
+  border: 1px solid var(--border); 
+  border-radius: 4px; 
+  background: #fff; 
+}
+
+.data-table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  text-align: left; 
+}
+
+.data-table th, .data-table td { 
+  padding: 14px 16px; 
+  border-bottom: 1px solid var(--border); 
+  vertical-align: middle; 
+}
+
+.data-table th { 
+  color: #475467; 
+  background: #f8f9fb; 
+  font-size: 13px; 
+  font-weight: 600; 
+}
+
+.data-table td { 
+  font-size: 14px; 
+}
+
+.data-table tbody tr:last-child td { 
+  border-bottom: 0;
+}
+
+.row-actions { 
+  display: flex; 
+  gap: 14px; 
+  white-space: nowrap; 
+}
+
+.text-action { 
+  padding: 0; 
+  border: 0; 
+  color: var(--blue); 
+  background: none; 
+  font: inherit; 
+  font-size: 14px; 
+  text-decoration: none; 
+  cursor: pointer; 
+}
+
+.text-action.danger { 
+  color: #b42318; 
+}
+
+.muted { 
+  color: var(--muted); 
+}
+
+.error-message { 
+  color: #b42318; 
+}
+
+.notice { 
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: #344054; 
+  background: #fff; 
+  font-size: 14px; 
+}
+
+.notice[hidden] { 
+  display: none; 
+}
+
+.notice.is-error { 
+  border-color: #f1b7b3; 
+  color: #912018; 
+  background: #fff7f6; 
+}
+
+.notice.is-success { 
+  border-color: #a6d8b8;
+  color: #17663a;
+  background: #f4fbf6; 
+}
+
+.form-dialog { 
+  width: min(100% - 32px, 480px); 
+  max-height: calc(100% - 32px); 
+  padding: 24px; 
+  border: 1px solid var(--border); 
+  border-radius: 5px; 
+  color: #202938; 
+  background: #fff; 
+}
+
+.form-dialog::backdrop { 
+  background: rgb(16 24 40 / 35%); 
+}
+
+.form-dialog h2 { 
+  margin: 0 0 20px; 
+  font-size: 20px; 
+  font-weight: 600; 
+}
+
+.form-dialog form { 
+  display: grid; 
+  gap: 10px; 
+}
+
+.form-dialog label { 
+  margin-top: 4px; 
+  color: #344054; 
+  font-size: 14px; 
+  font-weight: 600; 
+}
+
+.form-dialog .notice { 
+  margin: 4px 0 0; 
+}
+
+.form-actions { display: flex;
+  justify-content: flex-end; 
+  gap: 10px; 
+  margin-top: 10px; 
+}
+
+.button-secondary { border-color: #cbd3dd; color: #344054; background: #fff; 
+}
+
+.button-secondary:hover { 
+  background: #f5f7fa; 
+}

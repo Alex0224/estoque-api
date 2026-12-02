@@ -1,10 +1,14 @@
 import express from "express";
+import { fileURLToPath } from "node:url";
 import categoriasRouter from "./routes/categorias.js";
 import produtosRouter from "./routes/produtos.js";
 import movimentacoesRouter from "./routes/movimentacoes.js"
 
 const app = express();
 app.use(express.json());
+
+const frontendPath = fileURLToPath(new URL("../frontend/", import.meta.url));
+app.use("/app", express.static(frontendPath));
 
 app.use("/categorias", categoriasRouter);
 app.use("/produtos", produtosRouter);
